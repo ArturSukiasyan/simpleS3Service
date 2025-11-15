@@ -1,0 +1,11 @@
+target/
+.mvn/
+.idea/
+*.iml
+.git/
+.gitignore
+README.md
+docker-compose.yml
+Dockerfile
+localstack-data/
+*.log

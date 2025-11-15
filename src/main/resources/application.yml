@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: simple-s3-service
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+server:
+  port: 8080
+
+# AWS S3 Configuration
+aws:
+  s3:
+    bucket-name: ${AWS_S3_BUCKET:my-bucket}
+    region: ${AWS_REGION:us-east-1}
+    # For AWS credentials, you can use:
+    # 1. AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables
+    # 2. AWS credentials file (~/.aws/credentials)
+    # 3. IAM role (if running on EC2/ECS)
+    access-key: ${AWS_ACCESS_KEY_ID:}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:}
+    # Optional: custom endpoint for LocalStack or S3-compatible services
+    endpoint: ${AWS_ENDPOINT:}
+    # Presigned URL expiration (in minutes)
+    presigned-url-expiration: ${PRESIGNED_URL_EXPIRATION:60}
+
+logging:
+  level:
+    org.example: DEBUG
+    software.amazon.awssdk: INFO

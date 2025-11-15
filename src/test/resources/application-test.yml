@@ -1,0 +1,24 @@
+# Test Configuration
+spring:
+  application:
+    name: simple-s3-service-test
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# AWS S3 Test Configuration (will be overridden in tests)
+aws:
+  s3:
+    bucket-name: test-bucket
+    region: us-east-1
+    access-key: test
+    secret-key: test
+    endpoint: http://localhost:4566
+    presigned-url-expiration: 60
+
+logging:
+  level:
+    org.example: DEBUG
+    software.amazon.awssdk: INFO
+    org.testcontainers: INFO

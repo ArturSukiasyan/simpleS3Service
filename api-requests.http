@@ -1,0 +1,73 @@
+### Simple S3 Service API Requests
+### Use with IntelliJ IDEA HTTP Client or VS Code REST Client extension
+
+@baseUrl = http://localhost:8080/api/s3
+
+### 1. Upload a file
+POST {{baseUrl}}/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="test.txt"
+Content-Type: text/plain
+
+This is a test file content.
+--WebAppBoundary
+Content-Disposition: form-data; name="key"
+
+my-uploaded-file.txt
+--WebAppBoundary--
+
+### 2. List all files
+GET {{baseUrl}}/files
+
+### 3. Check if file exists
+GET {{baseUrl}}/exists/my-uploaded-file.txt
+
+### 4. Download a file
+GET {{baseUrl}}/download/my-uploaded-file.txt
+
+### 5. Generate presigned download URL
+POST {{baseUrl}}/presigned/download
+Content-Type: application/json
+
+{
+  "key": "my-uploaded-file.txt",
+  "expirationMinutes": 30
+}
+
+### 6. Generate presigned upload URL
+POST {{baseUrl}}/presigned/upload
+Content-Type: application/json
+
+{
+  "key": "new-file.txt",
+  "contentType": "text/plain",
+  "expirationMinutes": 60
+}
+
+### 7. Delete a file
+DELETE {{baseUrl}}/delete/my-uploaded-file.txt
+
+### 8. Upload with auto-generated key (using original filename)
+POST {{baseUrl}}/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="document.pdf"
+Content-Type: application/pdf
+
+<file content here>
+--WebAppBoundary--
+
+### 9. Generate presigned download URL with custom expiration
+POST {{baseUrl}}/presigned/download
+Content-Type: application/json
+
+{
+  "key": "document.pdf",
+  "expirationMinutes": 120
+}
+
+### 10. Check non-existent file
+GET {{baseUrl}}/exists/non-existent-file.txt

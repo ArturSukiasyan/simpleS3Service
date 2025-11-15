@@ -1,0 +1,16 @@
+# LocalStack Configuration Profile
+# Activate with: --spring.profiles.active=localstack or SPRING_PROFILES_ACTIVE=localstack
+
+aws:
+  s3:
+    bucket-name: test-bucket
+    region: us-east-1
+    access-key: test
+    secret-key: test
+    endpoint: http://localhost:4566
+    presigned-url-expiration: 60
+
+logging:
+  level:
+    org.example: DEBUG
+    software.amazon.awssdk: DEBUG
